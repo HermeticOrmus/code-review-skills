@@ -52,7 +52,7 @@ Full protocol: [`CLAUDE.md`](CLAUDE.md). Worked reviews: [`EXAMPLES.md`](EXAMPLE
 claude plugin install code-review-skills --marketplace HermeticOrmus/code-review-skills
 ```
 
-This adds the repository as a marketplace and installs its one plugin. The skill is then available as `/code-review-skills:code-review`. The `--marketplace` flag needs Claude Code 2.1.275 or later. On an older version, use two lines:
+This adds the repository as a marketplace and installs its one plugin. The skill is then available as `/code-review-skills:code-review`. The `--marketplace` flag needs Claude Code 2.1.292 or later. On an older version, use two lines:
 
 ```bash
 claude plugin marketplace add HermeticOrmus/code-review-skills
