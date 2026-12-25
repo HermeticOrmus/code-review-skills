@@ -1,0 +1,12 @@
+{
+  "name": "code-review-skills",
+  "description": "Domain-aware code review: classify the change (algorithm, API, security, data, UI, infrastructure), then review for the failure modes that domain has.",
+  "author": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "homepage": "https://github.com/HermeticOrmus/code-review-skills",
+  "repository": "https://github.com/HermeticOrmus/code-review-skills",
+  "license": "MIT",
+  "keywords": ["code-review", "review", "pull-request", "skills"]
+}

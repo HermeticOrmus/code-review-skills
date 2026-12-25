@@ -15,6 +15,10 @@
   <img src="https://img.shields.io/badge/Claude_Code-aa8142?style=flat-square&logo=anthropic&logoColor=white" alt="Claude Code" />
 </p>
 
+<p align="center">
+  <a href="#install">Install it with one line</a>
+</p>
+
 ---
 
 ## The problem
@@ -42,6 +46,47 @@ Full protocol: [`CLAUDE.md`](CLAUDE.md). Worked reviews: [`EXAMPLES.md`](EXAMPLE
 
 ## Install
 
+### One line, as a Claude Code plugin
+
+```bash
+claude plugin install code-review-skills --marketplace HermeticOrmus/code-review-skills
+```
+
+This adds the repository as a marketplace and installs its one plugin. The skill is then available as `/code-review-skills:code-review`. The `--marketplace` flag needs Claude Code 2.1.292 or later. On an older version, use two lines:
+
+```bash
+claude plugin marketplace add HermeticOrmus/code-review-skills
+claude plugin install code-review-skills@code-review-skills
+```
+
+To confirm, list what the plugin loaded:
+
+```bash
+claude plugin details code-review-skills
+```
+
+The `Component inventory` reads `Skills (1)  code-review`.
+
+### One line, with the skills CLI
+
+For the other agents that the open agent skills CLI (`skills`) supports:
+
+```bash
+npx skills add HermeticOrmus/code-review-skills
+```
+
+It copies the skill into `.agents/skills/code-review` of the current project and links it for Claude Code. To see what the repository offers without installing, add `--list`.
+
+### Manual copy (fallback)
+
+Copy the skill folder into your personal skills directory:
+
+```bash
+git clone https://github.com/HermeticOrmus/code-review-skills
+mkdir -p ~/.claude/skills
+cp -r code-review-skills/skills/code-review ~/.claude/skills/
+```
+
 ### As a project CLAUDE.md
 
 Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks it up automatically. Merge with existing project instructions if any.
@@ -49,10 +94,6 @@ Drop [`CLAUDE.md`](CLAUDE.md) at the root of your repository. Claude Code picks 
 ```bash
 curl -o CLAUDE.md https://raw.githubusercontent.com/HermeticOrmus/code-review-skills/main/CLAUDE.md
 ```
-
-### As a Claude Code skill
-
-The same protocol is packaged as a skill under [`skills/code-review/`](skills/code-review/) for `~/.claude/skills/`. See the `SKILL.md` inside for installation.
 
 ### As a `/review` slash command
 
